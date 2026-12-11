@@ -230,10 +230,6 @@ main:focus-visible {
   gap: clamp(28px, 5vw, 64px);
 }
 
-.hero-copy {
-  text-align: left;
-}
-
 .hero-copy h1 {
   font-size: clamp(23px, 2.6vw, 32px);
   font-weight: 600;
@@ -353,38 +349,33 @@ main:focus-visible {
   color: var(--muted);
 }
 
-.card-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 14px;
-  font-size: 15px;
-}
-
-.card-links a {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-  text-decoration-color: var(--line-strong);
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
-}
-
-.card-links a:hover {
-  color: var(--ink);
-  text-decoration-color: var(--ink);
-}
-
-/* кнопка RuStore: пока не ссылка — приложение на модерации */
+/* кнопка RuStore: два iframe конфигуратора, показываем нужный по теме */
 .card-store {
+  display: grid;
+  width: fit-content;
   margin-top: 16px;
 }
 
-.card-store img {
+.store-frame {
   display: block;
-  width: auto;
+  grid-area: 1 / 1;
+  width: 108px;
   height: 40px;
-  transition: filter 0.3s ease;
+  border: 0;
+  /* срезаем 2px по краю: белый холст iframe не выглядывает в углах */
+  clip-path: inset(2px round 5px);
+}
+
+.store-frame--dark {
+  display: none;
+}
+
+html[data-theme="dark"] .store-frame--light {
+  display: none;
+}
+
+html[data-theme="dark"] .store-frame--dark {
+  display: block;
 }
 
 /* ---------- контакты ---------- */
@@ -437,10 +428,6 @@ html[data-theme="dark"] .hero-photo {
   filter: grayscale(1);
 }
 
-html[data-theme="dark"] .card-store img {
-  filter: brightness(0) invert(1);
-}
-
 /* ---------- адаптив ---------- */
 
 @media (max-width: 720px) {
@@ -485,11 +472,5 @@ html[data-theme="dark"] .card-store img {
   *::after {
     transition-duration: 0.001ms !important;
     animation-duration: 0.001ms !important;
-  }
-}
-
-@media print {
-  .site-header {
-    position: static;
   }
 }
